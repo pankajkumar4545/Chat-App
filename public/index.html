@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Realtime Rooms Chat</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Socket.IO client -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="images.png" alt="logo">
+      <h1>Rooms</h1>
+    </div>
+    <div class="rooms-header">
+      <input id="new-room-input" type="text" placeholder="New room name"/>
+      <button id="create-room-btn" title="Create room">＋</button>
+    </div>
+    <ul id="rooms-list"></ul>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-header">
+      <div>
+        <h2 id="room-title">Select a room</h2>
+        <p id="user-count"></p>
+      </div>
+      <div class="user">
+        <img src="pngtree-cartoon-color-simple-male-avatar-png-image_5230557.jpg" alt="me">
+        <span id="me-label">—</span>
+        <button id="logout-btn" class="linklike" title="Change username">Change</button>
+      </div>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <form id="message-form" autocomplete="off">
+      <input id="message-input" type="text" placeholder="Type a message (*italic* **bold** http://links)**" />
+      <button id="send-btn" title="Send">Send</button>
+    </form>
+  </main>
+
+  <!-- Username modal -->
+  <dialog id="username-modal">
+    <form method="dialog" id="username-form">
+      <h3>Choose a username</h3>
+      <input id="username-input" type="text" placeholder="e.g. Aryan_01" maxlength="18" required />
+      <p class="hint">Usernames must be unique and 3–18 characters (letters, digits, _ . -)</p>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="username-save" value="confirm">Save</button>
+      </menu>
+      <p id="username-error" class="error"></p>
+    </form>
+  </dialog>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>

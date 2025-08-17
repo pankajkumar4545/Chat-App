@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#0f172a; --panel:#111827; --panel-2:#0b1220; --text:#e5e7eb; --muted:#9ca3af; --accent:#2563eb;
+  --danger:#ef4444; --success:#10b981;
+}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-columns:280px 1fr;background:var(--bg);color:var(--text);font:16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial}
+.sidebar{background:var(--panel);border-right:1px solid #1f2937;display:flex;flex-direction:column;height:100vh}
+.brand{display:flex;gap:.6rem;align-items:center;padding:1rem;border-bottom:1px solid #1f2937}
+.brand img{width:28px;height:28px}
+.rooms-header{padding:.75rem;border-bottom:1px solid #1f2937;display:flex;gap:.5rem}
+.rooms-header input{flex:1;padding:.55rem .7rem;background:var(--panel-2);border:1px solid #1f2937;border-radius:.5rem;color:var(--text)}
+.rooms-header button{padding:.55rem .8rem;background:var(--accent);border:0;border-radius:.5rem;color:white;cursor:pointer}
+#rooms-list{list-style:none;margin:0;padding:.5rem;overflow:auto;flex:1}
+#rooms-list li{padding:.6rem .7rem;border-radius:.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+#rooms-list li .count{color:var(--muted);font-size:.85rem}
+#rooms-list li.active{background:#1f2a44}
+#rooms-list li:hover{background:#17223a}
+
+.chat{display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+.chat-header{display:flex;justify-content:space-between;align-items:center;padding:1rem;border-bottom:1px solid #1f2937;background:var(--panel)}
+.chat-header h2{margin:0}
+.chat-header .user{display:flex;align-items:center;gap:.5rem}
+.chat-header .user img{width:32px;height:32px;border-radius:999px}
+.linklike{background:none;border:none;color:var(--accent);cursor:pointer}
+
+.messages{padding:1rem;overflow:auto;display:flex;flex-direction:column;gap:.6rem}
+.msg{display:grid;grid-template-columns:40px 1fr; gap:.6rem;align-items:flex-start}
+.msg .avatar{width:36px;height:36px;border-radius:999px;background:#334155;display:flex;align-items:center;justify-content:center}
+.msg .bubble{background:var(--panel);padding:.6rem .8rem;border-radius:.8rem;max-width:800px;word-wrap:break-word}
+.msg.me .bubble{background:#153574}
+.meta{font-size:.8rem;color:var(--muted)}
+.system{color:var(--muted);text-align:center;margin:.8rem 0 .2rem}
+form#message-form{display:flex;gap:.6rem;padding:1rem;border-top:1px solid #1f2937;background:var(--panel)}
+#message-input{flex:1;padding:.7rem .9rem;background:var(--panel-2);border:1px solid #1f2937;border-radius:.8rem;color:var(--text)}
+#send-btn{padding:.7rem 1rem;background:var(--accent);border:0;border-radius:.6rem;color:white;cursor:pointer}
+.error{color:var(--danger)}
+.hint{color:var(--muted);font-size:.9rem}
+@media (max-width: 860px){
+  body{grid-template-columns:1fr}
+  .sidebar{position:fixed;inset:0 60% 0 0;z-index:3;transform:translateX(-100%);transition:transform .25s ease}
+  .sidebar.open{transform:translateX(0)}
+}
